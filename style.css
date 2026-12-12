@@ -1,0 +1,209 @@
+/* Variáveis da Paleta Vermelha e Vinho */
+:root {
+  --bg-dark: #0e080a;
+  --card-bg: #430a10;
+  --input-bg: #414541;
+  --text-primary: #ebe5db;
+  --text-secondary: #659bac;
+  --border-color: #770714;
+  --primary-color: #b10413;
+  --primary-hover: #770714;
+  --accent-pink: #c47991;
+  --row-alt-bg: rgba(14, 8, 10, 0.45);
+}
+
+/* Reset e Estilos Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  background: radial-gradient(#0f0304 60%, #770714 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho com Logo Centralizada */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-svg {
+  width: 170px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+}
+
+/* Cartões (sem sombra) */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Controles e Inputs */
+.input-group {
+  margin-bottom: 1.25rem;
+}
+
+.limit-group {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="number"]::placeholder {
+  color: rgba(235, 229, 219, 0.5);
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(177, 4, 19, 0.35);
+}
+
+/* Seletor de Limite */
+.limit-controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.limit-controls select {
+  flex: 2;
+}
+
+.limit-controls input {
+  flex: 1;
+}
+
+/* Botões Gerais */
+.btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary {
+  background-color: var(--primary-color);
+  color: var(--text-primary);
+  border: 1px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--accent-pink);
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--accent-pink);
+  border: 1px solid var(--accent-pink);
+}
+
+.btn-danger:hover {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--text-primary);
+}
+
+/* Área de Resultados */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.result-header h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.multiplication-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.multiplication-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  font-size: 1.05rem;
+}
+
+.multiplication-list li:nth-child(odd) {
+  background-color: var(--row-alt-bg);
+}
+
+.multiplication-list .result-value {
+  font-weight: 700;
+  color: var(--accent-pink);
+}
+
+/* Estado Vazio e Utilitários */
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  background-color: rgba(14, 8, 10, 0.55);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+}
+
+.hidden {
+  display: none !important;
+}

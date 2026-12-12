@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>R2-D2X2 — Calculadora de Tabuada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <svg class="logo-svg" viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo R2-D2X2">
+        <!-- Asa Esquerda -->
+        <polygon points="34,24 44,24 51,152 44,280 34,280 28,152" fill="#9e0003"/>
+        <polygon points="44,126 105,116 105,188 44,178" fill="#9e0003"/>
+        
+        <!-- Asa Direita -->
+        <polygon points="316,24 326,24 332,152 326,280 316,280 309,152" fill="#9e0003"/>
+        <polygon points="316,126 255,116 255,188 316,178" fill="#9e0003"/>
+        
+        <!-- Octógono Central -->
+        <polygon points="154,84 206,84 242,116 242,188 206,220 154,220 118,188 118,116" fill="#9e0003"/>
+        
+        <!-- Anel Branco e Núcleo -->
+        <circle cx="180" cy="152" r="39" fill="#ffffff"/>
+        <circle cx="180" cy="152" r="24" fill="#9e0003"/>
+        
+        <!-- Texto R2-D2X2 -->
+        <text x="180" y="328" text-anchor="middle" fill="#9e0003" font-family="'Arial Black', 'Inter', sans-serif" font-weight="900" font-size="47" letter-spacing="3" transform="scale(1.12, 1)" transform-origin="180 328">R2-D2X2</text>
+      </svg>
+    </header>
+
+    <main>
+      <section class="card controls-card">
+        <div class="input-group">
+          <label for="number-input">Digite um número:</label>
+          <input 
+            type="number" 
+            id="number-input" 
+            placeholder="Ex: 7 ou 2.5" 
+            step="any" 
+            autofocus
+          >
+        </div>
+
+        <div class="limit-group">
+          <label for="limit-select">Multiplicar até:</label>
+          <div class="limit-controls">
+            <select id="limit-select">
+              <option value="10" selected>10</option>
+              <option value="12">12</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="custom">Personalizado</option>
+            </select>
+            <input 
+              type="number" 
+              id="custom-limit-input" 
+              class="hidden" 
+              placeholder="Máx" 
+              min="1" 
+              max="500"
+              value="25"
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="result-section" class="card result-card hidden">
+        <div class="result-header">
+          <h2 id="result-title">Tabuada do 0</h2>
+          <div class="action-buttons">
+            <button id="copy-btn" class="btn btn-secondary">Copiar</button>
+            <button id="clear-btn" class="btn btn-danger">Limpar</button>
+          </div>
+        </div>
+
+        <ul id="multiplication-list" class="multiplication-list">
+          <!-- Os itens serão inseridos dinamicamente pelo JavaScript -->
+        </ul>
+      </section>
+
+      <div id="empty-state" class="empty-state">
+        <p>Digite um número acima para visualizar a tabuada.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
